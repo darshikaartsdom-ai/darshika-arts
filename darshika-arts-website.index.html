@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Darshika Arts — creative graphic design studio for memorable visual identities, posters and digital designs.">
+  <title>Darshika Arts | Creative Design Studio</title>
+  <style>
+    :root{--bg:#090909;--panel:#141414;--gold:#d6ad5c;--gold2:#f2d58e;--muted:#aaa;--white:#f8f5ee}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,90%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(9,9,9,.94);backdrop-filter:blur(12px);border-bottom:1px solid #28231a}
+    nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{font-size:1.35rem;font-weight:800;letter-spacing:1px}.logo span{color:var(--gold)}
+    .navlinks{display:flex;gap:24px;align-items:center;font-size:.92rem;color:#ddd}
+    .navlinks a:hover{color:var(--gold)}
+    .menu{display:none;background:none;border:1px solid #555;color:white;padding:8px 11px;border-radius:8px}
+    .hero{min-height:650px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding:80px 0}
+    .eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:bold}
+    h1{font-size:clamp(2.8rem,6vw,5.5rem);line-height:1.04;margin:18px 0}
+    h1 span,.gold{color:var(--gold)}
+    .hero p{color:#c4c0b8;max-width:570px;font-size:1.08rem}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-block;padding:13px 22px;border-radius:7px;font-weight:bold;border:1px solid var(--gold);transition:.2s}
+    .btn.primary{background:var(--gold);color:#111}.btn:hover{transform:translateY(-2px);background:var(--gold2);color:#111}
+    .hero-art{min-height:390px;border:1px solid #5a4727;border-radius:22px;background:radial-gradient(circle at 50% 35%,#49371c 0,#211a10 34%,#111 70%);display:grid;place-items:center;position:relative;overflow:hidden}
+    .hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid rgba(214,173,92,.3);border-radius:50%;width:300px;height:300px}
+    .hero-art:after{width:390px;height:390px}
+    .monogram{font-family:Georgia,serif;font-size:8rem;color:var(--gold2);text-shadow:0 8px 35px #000;z-index:1}
+    .art-caption{position:absolute;bottom:24px;letter-spacing:4px;font-size:.72rem;color:#d7c39b}
+    section{padding:86px 0}
+    .section-head{text-align:center;margin-bottom:42px}
+    .section-head h2{font-size:clamp(2rem,4vw,3rem);margin:8px 0}
+    .section-head p{color:var(--muted)}
+    .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;align-items:center}
+    .about-card{background:linear-gradient(145deg,#211b10,#111);border:1px solid #4b3b20;border-radius:18px;padding:35px;text-align:center}
+    .about-card strong{font:4.5rem Georgia,serif;color:var(--gold)}
+    .about-copy p{color:#c2beb6;margin:14px 0}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service{padding:27px;background:var(--panel);border:1px solid #2d2921;border-radius:13px}
+    .service .num{color:var(--gold);font-size:.8rem;letter-spacing:2px}
+    .service h3{margin:10px 0}.service p{color:var(--muted);font-size:.94rem}
+    .portfolio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .work{min-height:210px;border-radius:13px;border:1px solid #514126;display:flex;align-items:end;padding:20px;background:linear-gradient(145deg,#47351c,#17130d 70%);position:relative;overflow:hidden}
+    .work:nth-child(2){background:linear-gradient(145deg,#292929,#111)}
+    .work:nth-child(3){background:linear-gradient(145deg,#4b2630,#171014)}
+    .work:nth-child(4){background:linear-gradient(145deg,#243b38,#101817)}
+    .work:nth-child(5){background:linear-gradient(145deg,#3d3423,#15130e)}
+    .work:nth-child(6){background:linear-gradient(145deg,#302747,#12101a)}
+    .work:before{content:"";position:absolute;width:160px;height:160px;border:1px solid rgba(255,255,255,.18);border-radius:50%;right:-35px;top:-45px}
+    .work h3{position:relative;z-index:1}.work small{display:block;color:#d5c49e;font-weight:normal}
+    .contact-box{max-width:760px;margin:auto;text-align:center;background:var(--panel);border:1px solid #514126;border-radius:18px;padding:42px 25px}
+    .contact-box p{color:var(--muted);margin:12px auto 24px;max-width:520px}
+    footer{border-top:1px solid #29251d;padding:25px 0;color:#999;text-align:center;font-size:.88rem}
+    @media(max-width:760px){
+      .menu{display:block}.navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:#101010;padding:20px 5%;flex-direction:column;align-items:flex-start;border-bottom:1px solid #333}
+      .navlinks.open{display:flex}.hero{grid-template-columns:1fr;padding:65px 0;min-height:auto}.hero-art{min-height:280px}.monogram{font-size:6rem}
+      .about{grid-template-columns:1fr}.services,.portfolio{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:480px){.services,.portfolio{grid-template-columns:1fr}.work{min-height:180px}section{padding:65px 0}}
+  </style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="logo" href="#home">DARSHIKA <span>ARTS</span></a>
+    <button class="menu" id="menuBtn" aria-label="Open navigation">☰</button>
+    <div class="navlinks" id="navLinks">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+<main>
+  <section class="hero wrap" id="home">
+    <div>
+      <div class="eyebrow">Creative design studio</div>
+      <h1>Ideas into<br><span>Beautiful Designs.</span></h1>
+      <p>Welcome to Darshika Arts. We create thoughtful, eye-catching graphic designs that help your brand stand out.</p>
+      <div class="actions">
+        <a class="btn primary" href="#portfolio">Explore Portfolio</a>
+        <a class="btn" href="#contact">Let's Talk</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-label="Darshika Arts monogram artwork">
+      <div class="monogram">DA</div><div class="art-caption">DESIGN • CREATE • INSPIRE</div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="about-card"><strong>DA</strong><p class="gold">CREATIVITY WITH PURPOSE</p></div>
+      <div class="about-copy">
+        <div class="eyebrow">About the studio</div><h2>Design that tells <span class="gold">your story.</span></h2>
+        <p>Darshika Arts is a creative graphic design studio focused on clean, memorable and professional visual communication.</p>
+        <p>From promotional artwork to brand visuals, every design is made with attention to detail and a clear purpose.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">What we do</div><h2>Our <span class="gold">Services</span></h2><p>Creative solutions for your business and personal brand.</p></div>
+      <div class="services">
+        <article class="service"><div class="num">01 / BRANDING</div><h3>Logo Design</h3><p>Distinctive logo concepts and visual identity for your brand.</p></article>
+        <article class="service"><div class="num">02 / PRINT</div><h3>Posters & Banners</h3><p>Eye-catching posters, banners, pamphlets and invitations.</p></article>
+        <article class="service"><div class="num">03 / DIGITAL</div><h3>Social Media Design</h3><p>Creative posts, stories and promotional graphics for social media.</p></article>
+        <article class="service"><div class="num">04 / BUSINESS</div><h3>Business Graphics</h3><p>Visiting cards, brochures, menus and business promotions.</p></article>
+        <article class="service"><div class="num">05 / PHOTO</div><h3>Photo Editing</h3><p>Thoughtful retouching and creative photo compositions.</p></article>
+        <article class="service"><div class="num">06 / CUSTOM</div><h3>Custom Designs</h3><p>Have an idea? Let's turn it into a polished design.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Selected work</div><h2>Our <span class="gold">Portfolio</span></h2><p>Replace these sample tiles with images of your real projects.</p></div>
+      <div class="portfolio">
+        <div class="work"><h3>Brand Identity<small>Logo & branding</small></h3></div>
+        <div class="work"><h3>Social Media<small>Digital creatives</small></h3></div>
+        <div class="work"><h3>Event Poster<small>Posters & invitations</small></h3></div>
+        <div class="work"><h3>Business Design<small>Promotional artwork</small></h3></div>
+        <div class="work"><h3>Print Design<small>Brochures & flyers</small></h3></div>
+        <div class="work"><h3>Photo Editing<small>Creative retouching</small></h3></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <div class="eyebrow">Have a project in mind?</div><h2>Let's create something <span class="gold">great.</span></h2>
+        <p>Contact Darshika Arts for design enquiries, collaborations and custom projects.</p>
+        <!-- Replace 919876543210 with your WhatsApp number including country code, without + or spaces. -->
+        <a class="btn primary" href="https://wa.me/919876543210" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <!-- Replace the Instagram URL below with your studio profile. -->
+        <a class="btn" href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> Darshika Arts. Made with creativity.</div></footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
